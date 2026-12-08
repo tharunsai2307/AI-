@@ -1,0 +1,33 @@
+
+import heapq
+
+graph = {
+    'A': [('B', 1), ('C', 4)],
+    'B': [('D', 2), ('E', 5)],
+    'C': [('F', 3)],
+    'D': [],
+    'E': [('F', 1)],
+    'F': []
+}
+
+h = {'A': 5, 'B': 4, 'C': 2, 'D': 4, 'E': 1, 'F': 0}
+
+def astar(start, goal):
+    queue = [(h[start], 0, start)]
+    visited = set()
+
+    while queue:
+        f, g, node = heapq.heappop(queue)
+
+        if node == goal:
+            print("Minimum Cost:", g)
+            return
+
+        if node not in visited:
+            visited.add(node)
+
+            for neighbour, cost in graph[node]:
+                new_g = g + cost
+                heapq.heappush(queue, (new_g + h[neighbour], new_g, neighbour))
+
+astar('A', 'F')
